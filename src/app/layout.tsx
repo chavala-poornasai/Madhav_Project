@@ -1,0 +1,34 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
+import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { LayoutWrapper } from '@/components/layout/layout-wrapper';
+
+export const metadata: Metadata = {
+  title: 'HealthSphere AI | Multi-Modal Clinical Decision Support',
+  description: 'Advanced AI platform for early disease risk prediction and medical image analysis.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+      </head>
+      <body className="font-body antialiased">
+        <FirebaseClientProvider>
+          <LayoutWrapper>
+            {children}
+          </LayoutWrapper>
+          <Toaster />
+        </FirebaseClientProvider>
+      </body>
+    </html>
+  );
+}

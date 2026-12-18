@@ -1,0 +1,43 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    match /users/{userId} {
+      allow list: if isAdmin() || true; // List allowed for username checks and admin view
+      allow get: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+
+      match /patientInputData/{id} { allow read, write: if isOwner(userId) || isAdmin(); }
+      match /diseasePredictionResults/{id} { allow read, write: if isOwner(userId) || isAdmin(); }
+      match /medicalImages/{id} { allow read, write: if isOwner(userId) || isAdmin(); }
+      match /medicalImageAnalysisResults/{id} { allow read, write: if isOwner(userId) || isAdmin(); }
+      match /medicalDocumentAnalysisResults/{id} { allow read, write: if isOwner(userId) || isAdmin(); }
+      match /chatSessions/{id} { 
+        allow read, write: if isOwner(userId) || isAdmin(); 
+        match /messages/{msgId} { allow read, write: if isOwner(userId) || isAdmin(); }
+      }
+      match /patientHealthReports/{id} { allow read, write: if isOwner(userId) || isAdmin(); }
+    }
+
+    match /feedback/{feedbackId} {
+      allow create: if isSignedIn();
+      allow list, get: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+  }
+}

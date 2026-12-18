@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-medical",
+      "description": "Professional healthcare environment with advanced technology",
+      "imageUrl": "https://picsum.photos/seed/medical1/1200/600",
+      "imageHint": "medical technology"
+    },
+    {
+      "id": "xray-sample",
+      "description": "Example chest X-ray for analysis demonstration",
+      "imageUrl": "https://picsum.photos/seed/xray/800/800",
+      "imageHint": "chest xray"
+    },
+    {
+      "id": "architecture-diagram",
+      "description": "Conceptual system architecture diagram for AI healthcare",
+      "imageUrl": "https://picsum.photos/seed/arch/800/400",
+      "imageHint": "system architecture"
+    },
+    {
+      "id": "avatar-doctor",
+      "description": "AI Health Assistant Avatar",
+      "imageUrl": "https://picsum.photos/seed/doc/100/100",
+      "imageHint": "doctor avatar"
+    }
+  ]
+}
